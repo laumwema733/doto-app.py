@@ -6,15 +6,15 @@ while True:
         case 'add':
             todo = input("Enter a to do: ") + "\n"
             # file = open('todos.txt', 'r')
-            with open('todos.txt', 'r') as file:
+            with open('../todos.txt', 'r') as file:
                 todos = file.readlines()
                 todos.append(todo)
             # file.close()
 
-            with open('todos.txt', 'w') as file:
+            with open('../todos.txt', 'w') as file:
                 file.writelines(todos)
         case 'show':
-            with open('todos.txt', 'r') as file:
+            with open('../todos.txt', 'r') as file:
                 todos = file.readlines()
                 # list comprehension
                 # new_todos=[item.strip() for item in todos]
@@ -28,7 +28,7 @@ while True:
             number = int( input("Number of todo to edit: "))
             number -= 1
 
-            with open('todos.txt', 'r') as file:
+            with open('../todos.txt', 'r') as file:
                 todos = file.readlines()
                 print('this is our current to do', todos)
 
@@ -36,7 +36,7 @@ while True:
 
             todos[number] = new_todo + '\n'
             # updating the file
-            with open('todos.txt', 'w') as file:
+            with open('../todos.txt', 'w') as file:
                file.writelines(todos)
                print('file updated ')
         case "complete":
@@ -44,12 +44,12 @@ while True:
                 print(f"{index + 1}. {task.strip('\n')}")
 
             task_complete_index =int(input("Number of todo to complete: "))
-            with open("todos.txt", "r") as file:
+            with open("../todos.txt", "r") as file:
                 todos = file.readlines()
 
             task_removed = todos[task_complete_index - 1]
             todos.pop(task_complete_index - 1)
-            with open('todos.txt', 'w') as file:
+            with open('../todos.txt', 'w') as file:
                 file.writelines(todos)
             print(f'task number {task_complete_index}.{task_removed}  was successfully completed 🎉')
         case 'exit':
