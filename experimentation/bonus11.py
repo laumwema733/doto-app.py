@@ -21,7 +21,7 @@ for index, question in enumerate(data):
         score+=1
         result= 'Correct Answer✅'
     else:
-        result= ('Wronf Answer ❌')
+        result= ('Wrong Answer ❌')
     message = f"Q.{index + 1}.Your answer is: {question['user_answer']}({result}), "\
               f"correct answer: {question['correct_answer']}"
     print(message)
