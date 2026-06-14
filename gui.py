@@ -7,10 +7,9 @@ add_button = sg.Button('Add')
 list_box = sg.Listbox(values= functions.read_file(), key='todos',
                       enable_events=True, size=(45,10))
 edit = sg.Button('Edit')
-
+layout=[[label],[input_box, add_button],[list_box, edit]]
 window =sg.Window('My To-Do-Up',
-                  layout=[[label],[input_box, add_button],[list_box, edit]]
-                  ,font=('Helvetica',20))
+                  layout,font=('Helvetica',20))
 
 while True:
        event, values= window.read()

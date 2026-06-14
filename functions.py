@@ -10,3 +10,6 @@ def update_file(tasks , filepath = FILEPHATH):
         file_local.writelines(tasks)
 
 
+def convert_to_metter(feet, inches):
+    results = feet * 0.3048 + inches * 0.0254
+    return results
