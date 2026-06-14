@@ -1,25 +1,31 @@
 import functions
 import FreeSimpleGUI as sg
+import time
 
+# sg.theme('DarkAmber')
+
+label_clock = sg.Text(key='Clock')
 label = sg.Text('Type in a to-do')
 input_box = sg.InputText(tooltip="enter your todo",key= 'todo')
-add_button = sg.Button('Add')
+add_button = sg.Button('Add',size=(10,1))
 list_box = sg.Listbox(values= functions.read_file(), key='todos',
                       enable_events=True, size=(45,10))
 edit_button = sg.Button('Edit')
 complete_button = sg.Button('Complete')
 exit_button = sg.Button('Exit')
+message = sg.Text('',key='message')
 
-layout=[[label],[input_box, add_button],[list_box, edit_button, complete_button],
-        [exit_button]]
+layout=[[label_clock],[label],[input_box, add_button],[list_box, edit_button, complete_button],
+        [exit_button, message]]
 window =sg.Window('My To-Do-Up',
-                  layout,font=('Helvetica',20))
+                  layout,font=('Helvetica',20) )
 
 while True:
-       event, values= window.read()
-       print(event)
-       print(values)
-       print(values['todos'])
+       event, values= window.read(timeout=1000)
+       window['Clock'].update(value=time.strftime("%b-%d,%y %H:%M:%S"))
+       # print(event)
+       # print(values)
+       # print(values['todos'])
 
        match event:
            case 'Add':
@@ -28,23 +34,33 @@ while True:
                todos.append(new_todos + '\n')
                functions.update_file(todos)
                window['todos'].update(values=todos)
+               window['todo'].update(value='')
 
            case 'Edit':
-               todo_to_edit = values['todos'][0]
-               new_todos = values['todo']
+               try:
+                       todo_to_edit = values['todos'][0]
+                       new_todos = values['todo']
 
-               todos = functions.read_file()
-               index = todos.index(todo_to_edit)
-               todos[index] = new_todos + '\n'
-               functions.update_file(todos)
-               window['todos'].update(values = todos)
+                       todos = functions.read_file()
+                       index = todos.index(todo_to_edit)
+                       todos[index] = new_todos + '\n'
+                       functions.update_file(todos)
+                       window['todos'].update(values = todos)
+                       window['todo'].update(value = '')
+
+               except IndexError:
+                   sg.popup('Please select item you would  like to edit.', font=('Helvetica', 20))
            case 'Complete':
-               todo_complete = values['todos'][0]
-               todos = functions.read_file()
-               todos.remove(todo_complete)
-               functions.update_file(todos)
-               window['todos'].update(values = todos)
-               window['todo'].update(value = '')
+               try:
+                   todo_complete = values['todos'][0]
+                   todos = functions.read_file()
+                   todos.remove(todo_complete)
+                   functions.update_file(todos)
+                   window['todos'].update(values = todos)
+                   window['todo'].update(value = '')
+               except IndexError:
+                   sg.popup('Please select item you would  like to complete.', font=('Helvetica', 20))
+
            case 'Exit':
                break
            case "todos":
